@@ -1,0 +1,19 @@
+column,dtype,non_null,missing,description
+survived,int64,891,0,"Survival outcome (0 = did not survive, 1 = survived)."
+pclass,int64,891,0,"Passenger class (1 = first, 2 = second, 3 = third)."
+sex,object,891,0,Passenger sex (male/female).
+age,float64,891,0,Passenger age in years.
+sibsp,int64,891,0,Number of siblings/spouses aboard.
+parch,int64,891,0,Number of parents/children aboard.
+fare,float64,891,0,Ticket fare paid by passenger.
+embarked,object,891,0,"Port of embarkation code (C, Q, S)."
+class,category,891,0,"Passenger class label (First, Second, Third)."
+who,object,891,0,"Person category (man, woman, child)."
+adult_male,bool,891,0,Whether passenger is an adult male.
+embark_town,object,891,0,Port of embarkation name.
+alive,object,891,0,Survival label (yes/no).
+alone,bool,891,0,Whether passenger traveled alone.
+age_band,category,891,0,No description provided.
+family_size,int64,891,0,No description provided.
+is_alone,object,891,0,No description provided.
+fare_group,category,891,0,No description provided.

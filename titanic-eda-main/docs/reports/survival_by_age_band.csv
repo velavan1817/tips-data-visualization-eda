@@ -1,0 +1,6 @@
+age_band,passengers,survivors,survival_rate,survival_rate_pct
+Child,69,40,0.5797,57.97
+Teen,70,30,0.4286,42.86
+Adult,602,217,0.3605,36.05
+Middle-aged,128,50,0.3906,39.06
+Senior,22,5,0.2273,22.73

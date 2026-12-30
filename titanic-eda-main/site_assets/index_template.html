@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titanic Exploratory Data Analysis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Titanic – Exploratory Data Analysis</h1>
+      <p>Interactive survival analysis of Titanic passenger data</p>
+      <p>Built with Python, Pandas, NumPy, Matplotlib, Seaborn &amp; Jupyter Notebook</p>
+      <div class="badges">
+        <span class="badge" id="dataset-badge">Seaborn Titanic dataset</span>
+        <span class="badge" id="rows-badge">891 passengers × 15 columns</span>
+        <span class="badge">Live data upload &amp; editing</span>
+        <span class="badge">PDF report available</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="live-data">
+      <div class="panel-head">
+        <h2>Enter or Change the Data</h2>
+        <span class="status" id="data-status">Loading dataset…</span>
+      </div>
+      <p class="note">Upload your own Titanic-style CSV, add a new passenger, or edit/delete existing rows below. Every statistic, table, and chart on this page recalculates immediately from the current data. Required CSV columns: <code>survived, pclass, sex, age, sibsp, parch, fare, embarked</code>.</p>
+
+      <div class="upload-row">
+        <label for="csv-upload"><strong>Upload CSV:</strong></label>
+        <input type="file" id="csv-upload" accept=".csv,text/csv">
+        <button class="btn secondary" id="reset-data" type="button">Reset to original Titanic data</button>
+        <button class="btn ghost" id="download-csv" type="button">Download current CSV</button>
+      </div>
+
+      <h3>Add a passenger row</h3>
+      <form id="add-form" class="form-grid">
+        <div><label for="f-survived">Survived (0/1)</label><input id="f-survived" name="survived" type="number" min="0" max="1" step="1" placeholder="1" required></div>
+        <div><label for="f-pclass">Class (1/2/3)</label><input id="f-pclass" name="pclass" type="number" min="1" max="3" step="1" placeholder="1" required></div>
+        <div><label for="f-sex">Sex</label><select id="f-sex" name="sex"><option value="female">female</option><option value="male">male</option></select></div>
+        <div><label for="f-age">Age</label><input id="f-age" name="age" type="number" min="0" max="120" step="0.1" placeholder="28" required></div>
+        <div><label for="f-sibsp">SibSp</label><input id="f-sibsp" name="sibsp" type="number" min="0" step="1" value="0" required></div>
+        <div><label for="f-parch">Parch</label><input id="f-parch" name="parch" type="number" min="0" step="1" value="0" required></div>
+        <div><label for="f-fare">Fare</label><input id="f-fare" name="fare" type="number" min="0" step="0.01" placeholder="7.25" required></div>
+        <div><label for="f-embarked">Embarked</label><select id="f-embarked" name="embarked"><option value="S">S</option><option value="C">C</option><option value="Q">Q</option></select></div>
+        <div><button class="btn" type="submit">Add passenger</button></div>
+      </form>
+
+      <h3>Edit current rows</h3>
+      <div id="editor-wrap"></div>
+    </section>
+
+    <h2>Key Results (Live — Recalculated from Current Data)</h2>
+    <p class="note" id="overall-line"></p>
+    <div class="grid" id="stat-cards"></div>
+
+    <h2>Research Question Answers (Live)</h2>
+    <table>
+      <thead><tr><th>Question</th><th>Actual result</th><th>Conclusion</th></tr></thead>
+      <tbody id="questions-body"></tbody>
+    </table>
+
+    <h2>Live Visualizations</h2>
+    <div class="charts-grid">
+      <div class="chart-card" id="chart-gender"></div>
+      <div class="chart-card" id="chart-class"></div>
+      <div class="chart-card" id="chart-age"></div>
+      <div class="chart-card" id="chart-family"></div>
+      <div class="chart-card" id="chart-fare"></div>
+      <div class="chart-card" id="heatmap-wrap"></div>
+    </div>
+
+    <h2>Data Quality &amp; Cleaning (Live)</h2>
+    <table>
+      <thead><tr><th>Step</th><th>Decision &amp; actual result</th></tr></thead>
+      <tbody id="quality-body"></tbody>
+    </table>
+
+    <h2>Deliverables</h2>
+    <div class="actions">
+      <a class="btn" href="{{NOTEBOOK_HREF}}">Open full executed notebook (HTML)</a>
+      <a class="btn secondary" href="reports/Titanic_EDA_Final_Report.pdf">Download PDF report</a>
+      <a class="btn secondary" href="{{REPO_URL}}" target="_blank" rel="noopener">View GitHub repository</a>
+      <a class="btn secondary" href="reports/analysis_summary.md">Analysis summary (Markdown)</a>
+      <a class="btn secondary" href="reports/submission_summary.md">Three findings (Markdown)</a>
+    </div>
+
+    <h2>Baseline Python-Generated Charts (Original Dataset)</h2>
+    <p class="note">These PNGs are produced by <code>src/visualization.py</code> from the original dataset. Use the Live Visualizations section above for results from uploaded or edited data.</p>
+    <div class="gallery">
+{{CHART_CARDS}}
+    </div>
+  </main>
+
+  <footer>Generated from real analysis outputs — associations only, not causation.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
